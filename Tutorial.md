@@ -45,7 +45,7 @@ Sometimes it is not feasible to invoke the program from the debugger. Although t
 
 Another possibility then is to add statements into your program to call the debugger at the spot in the program you want. To do this, `import trepan.api` and make a call to *trepan.api.debug()*. For example:
 
-```console
+```python
     # Code run here trepan2 doesn't even see at all.
     # ...
     from trepan.api import debug
@@ -58,7 +58,7 @@ Since _debug()_ is a function, call it can be nested inside some sort of conditi
 
 _debug()_ causes the statement after the call to be stopped at. Sometimes though there is no after statement. In this case, adding the named parameter `step_ignore=0` will cause the debugger to be entered inside the _debug()_ call:
 
-```console
+```python
       # ...
       def foo():
          # some code
@@ -71,7 +71,7 @@ Set up an exception handler to enter the debugger on a signal
 
 This is really just a variation of one of the other methods. To install and call the debugger on signal _USR1_:
 
-```console
+```python
     import signal
     def signal_handler(num, f):
         from trepan.api import debug; debug()
