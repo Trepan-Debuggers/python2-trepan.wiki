@@ -127,7 +127,7 @@ Many of the things listed below doesn't directly effect end-users, but it does e
 * I/O is it's own layer. This simplifies interactive readline behavior from reading commands over a TCP socket.
 * An interface is it's own layer. Local debugging, remote debugging, running debugger commands from a file (`source`) are different interfaces. This means, for example, that we are able to give better error reporting if a debugger command file has an error.
 * There is an experimental Python-friendly interface for front-ends
-* more testable. Much more unit and functional tests. More of _pydb_'s integration test will eventually be added.
+* more testable. Much more unit and functional tests. More of *pydb*'s integration test will eventually be added.
 
 Etc.
 ----
