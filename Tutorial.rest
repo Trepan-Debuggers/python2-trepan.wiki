@@ -405,7 +405,8 @@ rather than ``fin+(3,2)`` or ``fin+ 3, 2``.
 
 See also ``alias``, and ``info macro``.
 
-== Set Auto Eval ==
+Set Auto Eval
+-------------
 
 *set* *autoeval* [*on*\ \|\ *off*]
 
