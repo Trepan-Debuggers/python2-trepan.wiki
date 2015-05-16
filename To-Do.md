@@ -9,3 +9,4 @@ Many of the below are easy. It's just a matter of some boilerplate work.
 * disassembly of `CALL_FUNCTION` could show specific function name rather than name number
 * redo macro?
 * add *gdb* `commands`?
+* look into inspect.getsource
