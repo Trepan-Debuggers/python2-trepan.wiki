@@ -53,7 +53,7 @@ Calling the debugger from IPython
 Installing the IPython extension
 *********************************
 
-Use the [trepan IPython extension](https://pypi.python.org/pypi?:action=display&name=trepan).
+Use the `trepan IPython extension <https://pypi.python.org/pypi?:action=display&name=trepan>`_.
 
 To install execute the the following code snippet in an IPython shell or IPython notebook cell:
 
