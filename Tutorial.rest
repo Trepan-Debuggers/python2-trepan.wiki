@@ -50,7 +50,8 @@ which is a separate program ``trepan2c``.
 Calling the debugger from IPython
 ---------------------------------
 
-### Installing the IPython extension
+Installing the IPython extension
+*********************************
 
 Use the [trepan IPython extension](https://pypi.python.org/pypi?:action=display&name=trepan).
 
@@ -76,7 +77,8 @@ IPython magic functions that are added:
  * `%trepan` &ndash; run the debugger on a Python program
  * `%trepan_pm` &ndash; do post-mortem debugging
 
-### Example
+Example
+*******
 
 .. code:: console
 
