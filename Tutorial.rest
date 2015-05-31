@@ -103,7 +103,6 @@ Example
        (trepan2) c
        Out[3]: 'foo/bar'
        In [4]:
-```
 
 See also the `examples <https://github.com/rocky/ipython-trepan/tree/master/examples>`_ directory.
 
