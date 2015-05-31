@@ -73,9 +73,9 @@ or put *trepanmagic.py* in `$HOME/.python/profile_default/startup`:
 
 IPython magic functions that are added:
 
- * `%trepan_eval` &ndash; evaluate a Python statement under the debugger
- * `%trepan` &ndash; run the debugger on a Python program
- * `%trepan_pm` &ndash; do post-mortem debugging
+* `%trepan_eval` &ndash; evaluate a Python statement under the debugger
+* `%trepan` &ndash; run the debugger on a Python program
+* `%trepan_pm` &ndash; do post-mortem debugging
 
 Example
 *******
