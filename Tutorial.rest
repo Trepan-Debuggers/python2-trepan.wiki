@@ -110,7 +110,7 @@ See also the `examples <https://github.com/rocky/ipython-trepan/tree/master/exam
 Calling the debugger from an Interactive Python Shell
 -----------------------------------------------------
 
-*Note: by "interactive python shell" I mean running `python` or `python -i` and this is distinct from going into IPython which was covered in the last section.*
+*Note: by "interactive python shell" I mean running "python" or "python -i" and this is distinct from going into IPython which was covered in the last section.*
 
 Put these lines in a file:
 
@@ -123,12 +123,13 @@ Put these lines in a file:
 	    return run_eval(str, globals_=frame.f_globals, locals_=frame.f_locals)
 	  print("pythonrc loaded") # customize or remove this
 
-A copy of the above can be found [here](https://github.com/rocky/python2-trepan/blob/master/PYTHONSTARTUP/pythonrc). I usually put these line in `$HOME/.pythonrc`. Set the environment variable *PYTHONSTARTUP* to `$HOME/.pythonrc`.
+A copy of the above can be found `here <https://github.com/rocky/python2-trepan/blob/master/PYTHONSTARTUP/pythonrc>`_. I usually put these line in `$HOME/.pythonrc`. Set the environment variable *PYTHONSTARTUP* to `$HOME/.pythonrc`.
 
 After doing this, when you run `python -i` you should see on entry the *print* message from the file. For example;
 
 .. code:: console
-	  $ python -i
+
+   	  $ python -i
 	  Python ...
 	  Type "help", "copyright", "credits" or "license" for more information.
 	  pythonrc loaded
