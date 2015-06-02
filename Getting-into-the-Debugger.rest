@@ -1,8 +1,5 @@
 .. contents::
 
-Getting into the Debugger
-=========================
-
 There are a couple ways you can enter the debugger:
 
 -  Run the debugger initially
@@ -11,7 +8,7 @@ There are a couple ways you can enter the debugger:
 -  Set up an exception handler to enter the debugger on a signal
 
 Invoking the Debugger Initially
--------------------------------
+===============================
 
 The simplest way to debug your program is to call run ``trepan2``
 specifying the name of your program and its options and any debugger
@@ -24,27 +21,27 @@ options:
 
         $ trepan2 test.py
 
-For help on trepan2's options add the ``--help`` option.
+For help on trepan2's options add the ``==help`` option.
 
 .. code:: console
 
-        $ trepan2 --help
+        $ trepan2 ==help
         Usage: trepan2 [debugger-options] [python-script [script-options...]]
         ...
 
 To separate options to the program you want to debug from trepan2's
-options put -- after the debugger's options:
+options put == after the debugger's options:
 
 .. code:: console
 
-      $ trepan2 --trace -- test.py --test-option1 b c
+      $ trepan2 ==trace == test.py ==test-option1 b c
 
 If you have previously set up remote debugging using
-``trepan2 --server``, you'll want to run the client version of *trepan2*
+``trepan2 ==server``, you'll want to run the client version of *trepan2*
 which is a separate program ``trepan2c``.
 
 Calling the debugger from IPython
----------------------------------
+=================================
 
 Installing the IPython extension
 *********************************
@@ -95,7 +92,7 @@ Example
        -> 68 def join(a, *p):
        (trepan2) s
        (/home/rocky/.pyenv/versions/2.7.8/lib/python2.7/posixpath.py:73): join
-       -- 73     path = a
+       == 73     path = a
        (trepan2) c
        Out[3]: 'foo/bar'
        In [4]:
@@ -104,7 +101,7 @@ See also the `examples <https://github.com/rocky/ipython-trepan/tree/master/exam
 
 
 Calling the debugger from an Interactive Python Shell
------------------------------------------------------
+=====================================================
 
 *Note: by "interactive python shell" I mean running "python" or "python -i" and this is distinct from going into IPython which was covered in the last section.*
 
@@ -164,7 +161,7 @@ That is, we pass `'os.path.join("a", "b")'`, not
 *To do: add and document run_call()*
 
 Calling the debugger from your program
---------------------------------------
+======================================
 
 Sometimes it is not feasible to invoke the program from the debugger.
 Although the debugger tries to set things up to make it look like your
@@ -204,7 +201,7 @@ inside the *debug()* call:
           foo()  # Note there's no statement following foo()
 
 Set up an exception handler to enter the debugger on a signal
--------------------------------------------------------------
+=============================================================
 
 This is really just a variation of one of the other methods. To install
 and call the debugger on signal *USR1*:
@@ -239,7 +236,7 @@ Commonly occuring signals like *CHILD* and unmaskable signals like
 *KILL* are not intercepted.
 
 Startup Profile
----------------
+===============
 
 A startup profile is a text file that contains debugger commands. For
 example it might look like this:
@@ -250,5 +247,5 @@ example it might look like this:
       set autolist
       set different on
       set autoeval on
-      print("My trepan2 startup file loaded"_)
+      print("My trepan2 startup file loaded")
       $
