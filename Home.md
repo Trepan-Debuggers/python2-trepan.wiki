@@ -2,8 +2,9 @@ Welcome to the python2-trepan wiki!
 
 Here's what we got so far:
 
-* [[Tutorial]]
 * [[How to Install]]
+* [[Getting into the Debugger]]
+* [[Command Reference]]
 * [[Overview and Features]]
 * [[To Do]]
 
