@@ -1,11 +1,13 @@
-.. contents::
 
 There are a couple ways you can enter the debugger:
 
 -  Run the debugger initially
+-  Run the debugger from inside IPython or `python -i`
 -  Add a call to the debugger inside your code
 -  Run post-mortem debugging when an unexpected exception occurs
 -  Set up an exception handler to enter the debugger on a signal
+.. contents::
+
 
 Invoking the Debugger Initially
 ===============================
