@@ -1,10 +1,10 @@
 Welcome to the python2-trepan wiki!
 
+A lot of what was here has been moved to [readthedocs](http://python2-trepan.readthedocs.org/)
+
 Here's what we got so far:
 
 * [[How to Install]]
-* [[Getting into the Debugger]]
-* [[Command Reference]]
 * [[Overview and Features]]
 * [[To Do]]
 
