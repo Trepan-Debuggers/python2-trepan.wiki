@@ -4,7 +4,6 @@ A lot of what was here has been moved to [readthedocs](http://python2-trepan.rea
 
 Here's what we got so far:
 
-* [[How to Install]]
 * [[Overview and Features]]
 * [[To Do]]
 
