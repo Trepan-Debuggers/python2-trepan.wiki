@@ -28,7 +28,7 @@ if __name__ == '__main__':
    --------
 ```
 
-The opcode for that instruction is a "load name" instruction, the deparse command show what source-code text is associated with that instruction.
+The opcode for that instruction is a "load name" instruction, the deparse command shows what source-code text is associated with that instruction.
 
 If you want more information about that particular instruction you can use the _disassemble_ command:
 
