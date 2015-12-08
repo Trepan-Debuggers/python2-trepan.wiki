@@ -9,13 +9,13 @@ Here is an example using `test/example/gcd.py` from trepan debugger distribution
 ```python
 
 $ trepan2 gcd.py 3 5
-(/src/external-vcs/github/rocky/python2-trepan/test/example/gcd.py:10): <module>
+(test/example/gcd.py:10): <module>
 -> 10 """
 Evaluate unrecognized debugger commands is on.
 output set for terminal with escape sequences for a dark background
 Rocky's python trepan profile loaded
 (trepan2) next 2
-(/src/external-vcs/github/rocky/python2-trepan/test/example/gcd.py:40 @36): <module>
+(test/example/gcd.py:40 @36): <module>
 -- 40 if __name__=='__main__':
 ```
 
