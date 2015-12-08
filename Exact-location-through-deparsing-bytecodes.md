@@ -2,7 +2,7 @@ In C Python program locations are reported only with the granularity of a "line 
 
 Yeah, I have been asked: do people really want this detail? I suppose for most people the answer is no, but debuggers are sometimes used for hard-to-solve problems. And I would argue that even a superficial glance is can be helpful. For example, if you are on a multi-statement line and the number gets bigger you are probably further down in the list of statements on that line. In a line that has multiple stopping points on that line, you might remember the offset of the part you are interested in.
 
-I've been working exposing the exact position in another way. And of course, it needs underneath this byte-code offset. There is a decompiler called [uncompyle2](https://github.com/Mysterie/uncompyle2) that will deparse CPython bytecodes.
+I've been working exposing the exact position in another way. And of course, it needs underneath this byte-code offset. There is a CPython bytecode-to-Python disassembler called [uncompyle2](https://github.com/Mysterie/uncompyle2).
 
 Here is an example using `test/example/gcd.py` from trepan debugger distribution:
 
