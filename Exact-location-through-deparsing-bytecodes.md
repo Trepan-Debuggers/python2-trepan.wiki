@@ -50,6 +50,7 @@ if __name__ == '__main__':
 Contained in...
 if __name__ == '__main__':
    ----------------------
+parsed type: compare
 ```
 
 Lastly I should note that although I use this technique in my trepan debuggers, it can be used in other places too such as in libraries that provide stack traces.
