@@ -30,7 +30,7 @@ if __name__ == '__main__':
 
 The opcode for that instruction is a "load name" instruction, the deparse command show what source-code text is associated with that instruction.
 
-If you want more information about that particular instruction you can use the_disassemble_ command:
+If you want more information about that particular instruction you can use the _disassemble_ command:
 
 ```
 (trepan2)  disassemble @36 @40
