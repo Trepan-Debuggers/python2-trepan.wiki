@@ -4,7 +4,7 @@ Yeah, I have been asked: do people really want this detail? I suppose for most p
 
 I've been working exposing the exact position in another way. And of course, it needs underneath this byte-code offset. There is a decompiler called [uncompyle2](https://github.com/Mysterie/uncompyle2) that will deparse CPython bytecodes.
 
-Here is an example using `test/example/gcd.py` from distribution:
+Here is an example using `test/example/gcd.py` from trepan debugger distribution:
 
 ```python
 
