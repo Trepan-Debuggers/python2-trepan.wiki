@@ -1,3 +1,7 @@
+Entering the Trepan Debugger
+****************************
+
+.. toctree::
 
 There are a couple ways you can enter the debugger:
 
