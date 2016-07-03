@@ -6,8 +6,7 @@ I've been working exposing the exact position in another way. And of course, it 
 
 Here is an example using `test/example/gcd.py` from trepan debugger distribution:
 
-```python
-
+```
 $ trepan2 gcd.py 3 5
 (test/example/gcd.py:10): <module>
 -> 10 """
@@ -21,7 +20,7 @@ Rocky's python trepan profile loaded
 
 Above are stopped at at line 40 of the program with instruction offset 36 of the main program. But where exactly are we?
 
-```python
+```
 (trepan2) deparse
 opcode: LOAD_NAME
 if __name__ == '__main__':
