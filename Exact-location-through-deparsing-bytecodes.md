@@ -41,7 +41,7 @@ Disassembly of <frame object at 0x7fef12488220>:  from offset 36 to offset 40
 
 In order to see a little more context We can also get information about the parent deparsed fragment by adding the `-p` option:
 
-```python
+```
 (trepan2) deparse -p
 opcode: LOAD_NAME
 if __name__ == '__main__':
