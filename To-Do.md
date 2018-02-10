@@ -3,6 +3,5 @@ Many of the below are easy. It's just a matter of some boilerplate work.
 * summary of names on long lists:  `info builtins`,
 * allow specific info on long lists `info builtins`
 * location completion
-* disassembly of `CALL_FUNCTION` could show specific function name rather than name number
 * redo macro?
 * add *gdb* `commands`?
