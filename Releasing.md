@@ -44,8 +44,8 @@
     $ . ./admin-tools/setup-python-2.4.sh
 
     $ git merge master
-	# Add and fix merge conflicts
-	$ git commit
+    # Add and fix merge conflicts
+    $ git commit
 
 # Check against older versions
 
@@ -54,21 +54,21 @@
 # Make packages and tag
 
     $ . ./admin-tools/make-dist-older.sh
-	$ pyenv local 3.8.6 && twine check dist/trepan2-$__version__* && pyenv local 2.7.15
+    $ pyenv local 3.8.6 && twine check dist/trepan2-$__version__* && pyenv local 2.7.15
     $ git tag release-python-2.4-$__version__
     $ . ./admin-tools/make-dist-newer.sh
-	$ pyenv local 3.8.6 &&  twine check dist/trepan2-$__version__* && pyenv local 2.7.15
+    $ pyenv local 3.8.6 &&  twine check dist/trepan2-$__version__* && pyenv local 2.7.15
 
 
 # Check package on github
 
-	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 2.7.15
-	$ pip install -e git://github.com/rocky/python2-trepan.git#egg=trepan
- 	$ trepan2 --version
- 	$ trepan2 trepan2
-	$ pip uninstall trepan2
-	$ popd
+    $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+    $ pyenv local 2.7.15
+    $ pip install -e git://github.com/rocky/python2-trepan.git#egg=trepan
+    $ trepan2 --version
+    $ trepan2 trepan2
+    $ pip uninstall trepan2
+    $ popd
 
 # Release on github
 
@@ -76,7 +76,8 @@ Goto https://github.com/rocky/python2-trepan/releases/new
 
 # Get on PyPI
 
-	$ pyenv local 3.6.10 && twine upload dist/trepan2-${__version__}* && pyenv local 2.7.15
+    $ twine upload dist/trepan2-${__version__}*
+    
 # Push tags:
 
     $ git pull --tags
@@ -84,4 +85,4 @@ Goto https://github.com/rocky/python2-trepan/releases/new
 
 # Move dist files to uploaded
 
-	$ mv -v dist/trepan2-${__version__}* dist/uploaded
+    $ mv -v dist/trepan2-${__version__}* dist/uploaded
