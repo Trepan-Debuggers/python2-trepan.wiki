@@ -32,16 +32,16 @@
 
     $ make check-short
     $ git commit --amend .
-    $ git push # get CI testing going early
+    $ git push origin HEAD # get CI testing going early
 
 # Make sure pyenv is running and check newer versions
 
-    $ pyenv local && source admin-tools/check-newer-versions.sh
+    $ pyenv local && . ./admin-tools/check-newer-versions.sh
 
 
 # Switch to python-2.4, sync that up and build that first since it creates a tarball which we don't want.
 
-    $ source admin-tools/setup-python-2.4.sh
+    $ . ./admin-tools/setup-python-2.4.sh
 
     $ git merge master
 	# Add and fix merge conflicts
@@ -49,7 +49,7 @@
 
 # Check against older versions
 
-    $ source admin-tools/check-older-versions.sh
+    $ . ./admin-tools/check-older-versions.sh
 
 # Make packages and tag
 
