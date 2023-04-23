@@ -16,47 +16,47 @@ There are a couple ways you can enter the debugger:
 Invoking the Debugger Initially
 ===============================
 
-The simplest way to debug your program is to call run ``trepan2``
-specifying the name of your program and its options and any debugger
-options:
+The simplest way to debug your program is to call run `trepan2` (or
+`trepan3k` for Python 3). Give the name of your program and its options
+and any debugger options:
 
 .. code:: console
 
         $ cat test.py
-        print 'Hello, World!'
+        print('Hello, World!')
 
-        $ trepan2 test.py
+        $ trepan2 test.py # or trepan3k test.py
 
-For help on trepan2's options add the ``==help`` option.
+For help on trepan2's or trepan3k's options, use the ``--help`` option.
 
 .. code:: console
 
-        $ trepan2 ==help
+        $ trepan2 --help
         Usage: trepan2 [debugger-options] [python-script [script-options...]]
         ...
 
 To separate options to the program you want to debug from trepan2's
-options put == after the debugger's options:
+options put `--` after the debugger's options:
 
 .. code:: console
 
-      $ trepan2 ==trace == test.py ==test-option1 b c
+      $ trepan2 --trace -- test.py --test-option1 b c
 
 If you have previously set up remote debugging using
-``trepan2 ==server``, you'll want to run the client version of *trepan2*
+``trepan2 --server``, you'll want to run the client version of *trepan2*
 which is a separate program ``trepan2c``.
 
 Calling the debugger from IPython
 =================================
 
 Installing the IPython extension
-*********************************
+--------------------------------
 
-Use the `trepan IPython extension <https://pypi.python.org/pypi?:action=display&name=trepan>`_.
+Use the `trepan IPython extension <https://github.com/rocky/ipython-trepan>`_.
 
 To install execute the the following code snippet in an IPython shell or IPython notebook cell:
 
-.. code:: console
+.. code:: ipython
 
     %install_ext https://raw.github.com/rocky/ipython-trepan/master/trepanmagic.py
     %load_ext trepanmagic
@@ -70,7 +70,7 @@ or put *trepanmagic.py* in `$HOME/.python/profile_default/startup`:
     wget https://raw.github.com/rocky/ipython-trepan/master/trepanmagic.py
 
 Trepan IPython Magic Functions
-*******************************
+------------------------------
 
 After installing the trepan extension, the following IPython magic functions are added:
 
@@ -79,9 +79,9 @@ After installing the trepan extension, the following IPython magic functions are
 * `%trepan_pm`  do post-mortem debugging
 
 Example
-*******
++++++++
 
-.. code:: console
+.. code:: ipython
 
        $ ipython
        Python 2.7.8 (default, Apr  6 2015, 16:25:30)
@@ -98,7 +98,7 @@ Example
        -> 68 def join(a, *p):
        (trepan2) s
        (/home/rocky/.pyenv/versions/2.7.8/lib/python2.7/posixpath.py:73): join
-       == 73     path = a
+       -- 73     path = a
        (trepan2) c
        Out[3]: 'foo/bar'
        In [4]:
@@ -111,9 +111,7 @@ Calling the debugger from an Interactive Python Shell
 
 *Note: by "interactive python shell" I mean running "python" or "python -i" and this is distinct from going into IPython which was covered in the last section.*
 
-Put these lines in a file:
-
-.. code:: python
+Put these lines in a file::
 
 	  import inspect
 	  from trepan.api import run_eval
@@ -124,7 +122,7 @@ Put these lines in a file:
 
 A copy of the above can be found `here <https://github.com/rocky/python2-trepan/blob/master/PYTHONSTARTUP/pythonrc>`_. I usually put these line in `$HOME/.pythonrc`. Set the environment variable *PYTHONSTARTUP* to `$HOME/.pythonrc`.
 
-After doing this, when you run `python -i` you should see on entry the *print* message from the file. For example;
+After doing this, when you run `python -i` you should see on entry the *print* message from the file. For example:
 
 .. code:: console
 
@@ -136,7 +134,7 @@ After doing this, when you run `python -i` you should see on entry the *print* m
 
 If you see the above "pythonrc" message, great! If not, it might be that *PYTHONSTARTUP* is not defined. Here run:
 
-.. code:: console
+.. code:: ipython
 
 	  >>> path="pythonrc" # customize to location of file
           >>> exec(open(path).read())
@@ -181,7 +179,7 @@ example:
 
 .. code:: python
 
-        # Code run here trepan2 doesn't even see at all.
+        # Code run here trepan2/trepan3k doesn't even see at all.
         # ...
         from trepan.api import debug
         # trepan is accessible but inactive.
@@ -214,15 +212,15 @@ and call the debugger on signal *USR1*:
 
 .. code:: python
 
-        import signal
-        def signal_handler(num, f):
-            from trepan.api import debug; debug()
-           return
-        signal.signal(signal.SIGUSR1, signal_handler)
-        # Go about your business...
+          import signal
+          def signal_handler(num, f):
+	    from trepan.api import debug; debug()
+	    return
+          signal.signal(signal.SIGUSR1, signal_handler)
+          # Go about your business...
 
 However, if you have entered the debugger either by running intially or
-previously via a debug() call trepan2 has already set up such default
+previously via a debug() call, trepan has already set up such default
 handlers for many of the popular signals, like *SIGINT*. To see what
 *trepan2* has installed use the ``info signals`` command:
 
@@ -249,9 +247,10 @@ example it might look like this:
 
 .. code:: console
 
-      $ cat ~/.trepan2rc
+      $ cat ~/.configi/profile
       set autolist
       set different on
       set autoeval on
-      print("My trepan2 startup file loaded")
+      set style colorful
+      print("My trepan startup file loaded")
       $
