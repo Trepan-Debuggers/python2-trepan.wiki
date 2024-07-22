@@ -30,20 +30,15 @@
 
 #  Update NEWS.md from ChangeLog:
 
+    $ make clean_pyc
     $ make check-short
     $ git commit --amend .
     $ git push origin HEAD # get CI testing going early
 
-# Make sure pyenv is running and check newer versions
-
-    $ pyenv local && . ./admin-tools/check-newer-versions.sh
-
-
 # Switch to python-2.4, sync that up and build that first since it creates a tarball which we don't want.
 
-    $ . ./admin-tools/setup-python-2.4.sh
+    $ . ./admin-tools/merge-python-2.4.sh
 
-    $ git merge master
     # Add and fix merge conflicts
     $ git commit
 
@@ -53,18 +48,18 @@
 
 # Make packages and tag
 
-    $ . ./admin-tools/make-dist-older.sh
-    $ pyenv local 3.8.6 && twine check dist/trepan2-$__version__* && pyenv local 2.7.15
+    $ . ./admin-tools/make-dist-older.shs
+    $ pyenv local 3.9 && twine check dist/trepan2-$__version__* && pyenv local 2.7
     $ git tag release-python-2.4-$__version__
     $ . ./admin-tools/make-dist-newer.sh
-    $ pyenv local 3.8.6 &&  twine check dist/trepan2-$__version__* && pyenv local 2.7.15
+    $ pyenv local 3.9 &&  twine check dist/trepan2-$__version__* && pyenv local 2.7
 
 
 # Check package on github
 
     $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 2.7.15
-    $ pip install -e git://github.com/rocky/python2-trepan.git#egg=trepan
+    $ pyenv local 2.7
+    $ pip install -e git+https://github.com/rocky/python2-trepan.git#egg=trepan
     $ trepan2 --version
     $ trepan2 trepan2
     $ pip uninstall trepan2
@@ -76,8 +71,8 @@ Goto https://github.com/rocky/python2-trepan/releases/new
 
 # Get on PyPI
 
-    $ twine upload dist/trepan2-${__version__}*
-    
+    $ twine upload dist/trepan2-${__version__}*.{whl,gz}
+
 # Push tags:
 
     $ git pull --tags
@@ -86,3 +81,7 @@ Goto https://github.com/rocky/python2-trepan/releases/new
 # Move dist files to uploaded
 
     $ mv -v dist/trepan2-${__version__}* dist/uploaded
+
+# Bump version to dev
+
+In `xdis/version.py`, bump number and add `.dev0`.
